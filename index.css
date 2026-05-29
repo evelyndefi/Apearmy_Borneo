@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", serif;
+  --font-sans: "Sora", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-brand-bg: var(--bg);
+  --color-brand-bg1: var(--bg1);
+  --color-brand-bg2: var(--bg2);
+  --color-brand-surface: var(--surface);
+  --color-brand-surface2: var(--surface2);
+  --color-brand-surface3: var(--surface3);
+  --color-brand-line: var(--line);
+  --color-brand-line2: var(--line2);
+  --color-brand-line-g: var(--line-g);
+  --color-brand-line-a: var(--line-a);
+  --color-brand-green: var(--green);
+  --color-brand-green2: var(--green2);
+  --color-brand-green3: var(--green3);
+  --color-brand-amber: var(--amber);
+  --color-brand-amber2: var(--amber2);
+  --color-brand-red: var(--red);
+  --color-brand-blue: var(--blue);
+  --color-brand-text: var(--text);
+  --color-brand-muted: var(--muted);
+  --color-brand-muted2: var(--muted2);
+  --color-brand-muted3: var(--muted3);
+}
+
+:root, html[data-theme="dark"] {
+  --bg:        #07090d;
+  --bg1:       #090c11;
+  --bg2:       #0c1018;
+  --surface:   #101620;
+  --surface2:  #151d2a;
+  --surface3:  #1c2638;
+  --line:      rgba(255,255,255,0.07);
+  --line2:     rgba(255,255,255,0.12);
+  --line-g:    rgba(16,185,129,0.22);
+  --line-a:    rgba(217,119,6,0.22);
+  --green:     #10b981;
+  --green2:    #059669;
+  --green3:    #047857;
+  --amber:     #d97706;
+  --amber2:    #b45309;
+  --red:       #dc2626;
+  --blue:      #3b82f6;
+  --text:      #e8eaf0;
+  --muted:     rgba(232,234,240,0.5);
+  --muted2:    rgba(232,234,240,0.28);
+  --muted3:    rgba(232,234,240,0.08);
+  --shadow:    rgba(0,0,0,0.5);
+  --glow-g:    rgba(16,185,129,0.08);
+}
+
+html[data-theme="light"] {
+  --bg:        #f8f9fb;
+  --bg1:       #f2f4f7;
+  --bg2:       #eceef2;
+  --surface:   #ffffff;
+  --surface2:  #f5f6f9;
+  --surface3:  #eef0f4;
+  --line:      rgba(0,0,0,0.08);
+  --line2:     rgba(0,0,0,0.13);
+  --line-g:    rgba(5,150,105,0.2);
+  --line-a:    rgba(180,83,9,0.18);
+  --green:     #059669;
+  --green2:    #047857;
+  --green3:    #065f46;
+  --amber:     #b45309;
+  --amber2:    #92400e;
+  --red:       #dc2626;
+  --blue:      #2563eb;
+  --text:      #0f1117;
+  --muted:     rgba(15,17,23,0.52);
+  --muted2:    rgba(15,17,23,0.35);
+  --muted3:    rgba(15,17,23,0.07);
+  --shadow:    rgba(0,0,0,0.1);
+  --glow-g:    rgba(5,150,105,0.06);
+}
+
+/* ════════════════════════════════════
+   CUSTOM SCROLLBAR & BASE
+════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background 0.35s, color 0.35s;
+}
+
+/* Hide scrollbar default styles optionally */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted2);
+}
+
+/* Keyframe animations */
+@keyframes pipAnimation {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(0.5);
+  }
+}
+
+.pip-glow {
+  animation: pipAnimation 1.6s ease-in-out infinite;
+}
+
+@keyframes tickscroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.tick-scroll-class {
+  animation: tickscroll 32s linear infinite;
+}
+.tick-scroll-class:hover {
+  animation-play-state: paused;
+}
+
+/* ════════════════════════════════════
+   MOBILE SPECIFIC RESPONSIVE BREAKPOINTS (< 640px)
+════════════════════════════════════ */
+@media (max-width: 639.98px) {
+  /* Force Dashboard charts and Swap Simulator to stack vertically with proper spacing */
+  #dashboard-row-1 {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .dashboard-chart-container,
+  .dashboard-swap-container {
+    width: 100% !important;
+    flex: none !important;
+  }
+
+  .dashboard-chart-container {
+    min-height: 280px !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .dashboard-swap-container {
+    min-height: 380px !important;
+  }
+
+  /* Force grid-cols-12 grids to stack */
+  .grid-cols-12 {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+
+  /* Improve padding and sizing for cards on small screens to save valuable real estate and reduce compaction */
+  .bg-brand-surface {
+    padding-left: 0.875rem !important;
+    padding-right: 0.875rem !important;
+  }
+
+  /* Avoid jumbled target percent indicators inside the alert engine card */
+  .grid-cols-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0.5rem !important;
+  }
+
+  /* Soft text scaling for headers to prevent wrap jumble on small viewports */
+  h1, h2 {
+    font-size: calc(1.75rem + 1vw) !important;
+    line-height: 1.1 !important;
+  }
+
+  .text-base {
+    font-size: 0.95rem !important;
+  }
+
+  /* Optimize transaction feed view for small phones */
+  .max-h-\[360px\] {
+    max-h: 280px !important;
+  }
+}
